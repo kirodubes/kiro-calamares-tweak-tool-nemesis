@@ -10,13 +10,13 @@ tweaks the *installer* in the live session.
 ## v1 scope
 
 v1 does exactly one thing, safely: **pick the bootloader + encryption, and the tool
-derives the correct LUKS generation automatically.**
+writes the matching LUKS generation automatically.**
 
-- **GRUB → LUKS1** (stock GRUB can't unlock LUKS2/Argon2id)
-- **systemd-boot → LUKS2** (initramfs decrypts root → LUKS2/Argon2id is safe and stronger)
+- **GRUB → LUKS2** (GRUB 2.14+ unlocks LUKS2/Argon2id, proven on real BIOS + UEFI installs)
+- **systemd-boot → LUKS2** (the initramfs decrypts root)
 
-You never choose the LUKS version directly, so the unbootable combo (LUKS2 on stock GRUB)
-is impossible by construction. That guard is the point of v1.
+You never choose the LUKS version directly: both bootloaders get LUKS2 with Argon2id, the
+stronger key derivation. The old GRUB → LUKS1 rule is gone since GRUB 2.14 (January 2026).
 
 ### Settings it writes (`<config-dir>/modules/`)
 

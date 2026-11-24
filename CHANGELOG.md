@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.11.24
+
+### What Changed
+- README: GRUB installs get LUKS2, not LUKS1. The text still described the old GRUB → LUKS1 rule; the code has
+  written LUKS2 for both bootloaders since GRUB 2.14 proved it can unlock LUKS2/Argon2id.
+
+### Technical Details
+- Docs only; `LUKS_FOR` in `confedit.py` was already `luks2` for both. Rides along with the next real update.
+
+### Files Modified
+- README.md
+- CHANGELOG.md
+
 ## 2026.11.01
 
 ### What Changed
