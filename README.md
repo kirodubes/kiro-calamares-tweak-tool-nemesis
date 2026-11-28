@@ -25,6 +25,7 @@ stronger key derivation. The old GRUB → LUKS1 rule is gone since GRUB 2.14 (Ja
 | `bootloader.conf` | `efiBootLoader` | your choice: `systemd-boot` or `grub` |
 | `partition.conf` | `luksGeneration` | derived from the bootloader |
 | `partition.conf` | `enableLuksAutomatedPartitioning` | `true` when encryption is on |
+| `partition.conf` | `preCheckEncryption` | `true` when encryption is on (pre-ticks "Encrypt system"; skipped if the key is absent) |
 
 Edits are comment-preserving single-line replacements — the heavily-commented upstream
 `.conf` files are left otherwise untouched.

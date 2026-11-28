@@ -63,7 +63,7 @@ class CalamaresConfig:
         }
 
     def apply(self, bootloader, encryption):
-        """Write the bootloader, the derived luksGeneration and the encryption switch."""
+        """Write the bootloader, the derived luksGeneration and the encryption switches."""
         if bootloader not in BOOTLOADERS:
             raise ValueError(f"unknown bootloader: {bootloader}")
 
@@ -73,6 +73,8 @@ class CalamaresConfig:
         pt = self.partition_path.read_text()
         pt, nl = _set_scalar(pt, "luksGeneration", self.derived_luks(bootloader))
         pt, ne = _set_scalar(pt, "enableLuksAutomatedPartitioning", "true" if encryption else "false")
+        # Optional key: pre-ticks "Encrypt system" so it can't be missed; older configs lack it.
+        pt, _ = _set_scalar(pt, "preCheckEncryption", "true" if encryption else "false")
 
         missing = [k for k, n in (("efiBootLoader", nb), ("luksGeneration", nl),
                                   ("enableLuksAutomatedPartitioning", ne)) if n == 0]

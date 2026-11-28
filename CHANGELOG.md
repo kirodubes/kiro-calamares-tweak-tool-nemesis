@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026.11.28
+
+### What Changed
+- Encryption on now also pre-ticks "Encrypt system" on the installer's Erase disk page. Erik missed the small
+  checkbox twice with encryption switched on here, and the install went out unencrypted.
+
+### Technical Details
+- `CalamaresConfig.apply()` sets `preCheckEncryption` to the same value as `enableLuksAutomatedPartitioning`
+  via `_set_scalar`. The key is optional: a `partition.conf` without it (production kiro-calamares-config
+  today) is left as it was, no `KeyError`. kiro-calamares-config-next ships the key since 2026.11.28.
+- Same code in both twins (kiro-calamares-tweak-tool and -nemesis).
+
+### Files Modified
+- usr/share/calamares-tweak-tool/confedit.py
+- README.md
+- CHANGELOG.md
+
 ## 2026.11.24
 
 ### What Changed
