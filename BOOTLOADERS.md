@@ -38,7 +38,7 @@ free picker (see `confedit.py` / project CLAUDE.md).
 boot-entry integration, increasingly common on Arch-based distros.
 
 **Why it's blocked:** Kiro builds Calamares from the codeberg fork
-(`source=git+https://codeberg.org/erikdubois/calamares` in the PKGBUILD). That tree —
+(`source=git+https://github.com/kirodubes/calamares` in the PKGBUILD). That tree —
 like upstream — supports `grub`, `systemd-boot`, `refind`, `sb-shim` and has **zero limine
 support** (confirmed in the built module under `KIRO-PKG-BUILD-CALAMARES`). The
 **CachyOS Calamares fork** (`~/Documents/cachyos-calamares`) *does* implement it:
